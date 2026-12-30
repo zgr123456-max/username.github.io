@@ -1,244 +1,130 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="作品展示：AI 动画短片、短剧混剪与 3D 建模作品。">
-    <title>作品展示 · 个人作品集</title>
-    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root {
-            --navy: #223355;
-            --primary: #4f46e5;
-            --bg: #f0f4ff;
-            --card: #ffffff;
-            --text: #1f2937;
-            --text-sub: #6b7280;
-            --line: #e5e7eb;
-            --tag-bg: #eef2ff;
-            --radius: 16px;
-            --shadow: 0 8px 24px rgba(34, 51, 85, 0.10);
-        }
-        [data-theme="dark"] {
-            --navy: #111827;
-            --primary: #818cf8;
-            --bg: #0f172a;
-            --card: #1e293b;
-            --text: #e2e8f0;
-            --text-sub: #94a3b8;
-            --line: #334155;
-            --tag-bg: #263449;
-            --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-        }
-        body {
-            background: var(--bg);
-            font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
-            color: var(--text);
-            line-height: 1.8;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        a { color: inherit; text-decoration: none; }
-
-        nav { background: var(--navy); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-        .nav-inner { max-width: 1000px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: flex-start; gap: 16px; flex-wrap: wrap; }
-        .logo { color: #fff; font-weight: 700; font-size: 18px; padding: 16px 0; letter-spacing: 1px; }
-        .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
-        .nav-links a { color: rgba(255,255,255,0.85); padding: 16px 14px; font-size: 15px; transition: color .2s, background .2s; }
-        .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.08); }
-        .nav-links a.active { color: #fff; border-bottom: 2px solid var(--primary); }
-        .theme-toggle { margin-left: auto; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 17px; display: flex; align-items: center; justify-content: center; transition: background .2s; }
-        .theme-toggle:hover { background: rgba(255,255,255,0.22); }
-
-        main { flex: 1; width: 100%; max-width: 1000px; margin: 0 auto; padding: 36px 24px; }
-        .card, .work-card { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
-        .card.in, .work-card.in { opacity: 1; transform: translateY(0); }
-
-        .card { background: var(--card); border-radius: var(--radius); padding: 32px 28px; box-shadow: var(--shadow); margin-bottom: 24px; }
-        h2 { font-size: 22px; margin-bottom: 14px; }
-        .sub { color: var(--text-sub); font-size: 16px; }
-
-        .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
-        .filter-btn { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text-sub); font-size: 14px; cursor: pointer; transition: all .2s; }
-        .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
-        .filter-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-
-        .works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
-        .work-card { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform .2s, opacity .2s; }
-        .work-card.hide { display: none; }
-        .work-card:hover { transform: translateY(-4px); }
-        .cover { height: 180px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.9); position: relative; }
-        .cover.c1 { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
-        .cover.c2 { background: linear-gradient(135deg, #0f172a, #334155); }
-        .cover.c3 { background: linear-gradient(135deg, #1e3a8a, #0ea5e9); }
-        .play { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; }
-        .play::before { content: ""; border-left: 16px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
-        .work-body { padding: 20px; }
-        .work-body h3 { font-size: 17px; margin-bottom: 8px; }
-        .work-body p { font-size: 14px; color: var(--text-sub); margin-bottom: 12px; }
-        .work-meta { display: flex; gap: 8px; flex-wrap: wrap; }
-        .mini-tag { font-size: 12px; color: var(--primary); background: var(--tag-bg); padding: 3px 10px; border-radius: 999px; }
-        /* 本地视频用法：把 mp4 放到同目录，取消下面注释并改 src 文件名 */
-        .work-video { margin-top: 12px; border-radius: 10px; overflow: hidden; }
-
-        #backTop { position: fixed; right: 24px; bottom: 24px; width: 46px; height: 46px; border-radius: 50%; background: var(--navy); color: #fff; border: none; font-size: 18px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.25); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 99; }
-        #backTop.show { opacity: 1; pointer-events: auto; }
-        #backTop:hover { transform: translateY(-3px); }
-
-        footer { background: var(--navy); color: rgba(255,255,255,0.75); text-align: center; padding: 24px; font-size: 14px; }
-        footer .footer-links { display: flex; gap: 18px; justify-content: center; margin-bottom: 10px; }
-        footer .footer-links a:hover { color: #fff; }
-
-        @media (max-width: 640px) {
-            .nav-inner { justify-content: center; }
-            main { padding: 24px 16px; }
-            .card { padding: 24px 20px; }
-        }
-    </style>
-    <script>
-        (function () {
-            var t = localStorage.getItem('theme') || 'light';
-            document.documentElement.dataset.theme = t;
-        })();
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>作品展示</title>
+<style>
+:root{
+  --bg:#0f172a;
+  --card:#111827;
+  --text:#e2e8f0;
+  --muted:#94a3b8;
+  --primary:#38bdf8;
+  --border:#1e293b;
+}
+.light{
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --text:#1e293b;
+  --muted:#64748b;
+  --primary:#0284c7;
+  --border:#e2e8f0;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{background:var(--bg);color:var(--text);transition:.3s}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 5%;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:99}
+.nav-left{display:flex;align-items:center;gap:2rem}
+.logo{font-weight:bold;color:var(--primary);font-size:1.2rem}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a.active{color:var(--primary)}
+#themeBtn{border:none;background:var(--primary);color:white;padding:0.4rem 0.7rem;border-radius:6px;cursor:pointer}
+.container{max-width:1100px;margin:0 auto;padding:4rem 5%}
+.filter-group{display:flex;gap:0.6rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.filter-btn{padding:0.5rem 0.9rem;border-radius:6px;border:none;background:var(--border);color:var(--text);cursor:pointer}
+.filter-btn.active{background:var(--primary);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;opacity:0;transform:translateY(20px);transition:0.6s ease}
+.card.show{opacity:1;transform:translateY(0)}
+.tag{display:inline-block;background:var(--border);padding:0.2rem 0.5rem;border-radius:99px;font-size:0.75rem;color:var(--muted)}
+video{width:100%;border-radius:8px;margin-top:0.8rem}
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:0.9rem}
+#backTop{position:fixed;bottom:20px;right:20px;width:44px;height:44px;border:none;background:var(--primary);color:white;border-radius:50%;cursor:pointer;display:none}
+@media(max-width:640px){
+  .nav-left{flex-direction:column;gap:0.8rem;align-items:flex-start}
+  .nav-links{gap:1rem}
+}
+</style>
 </head>
 <body>
+<nav>
+  <div class="nav-left">
+    <div class="logo">中国人</div>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="about.html">关于我</a>
+      <a href="works.html" class="active">作品展示</a>
+      <a href="contact.html">联系我</a>
+    </div>
+  </div>
+  <button id="themeBtn">🌙</button>
+</nav>
 
-    <nav>
-        <div class="nav-inner">
-            <div class="logo">MY PORTFOLIO</div>
-            <div class="nav-links">
-                <a href="index.html">首页</a>
-                <a href="about.html">关于我</a>
-                <a href="works.html" class="active">作品展示</a>
-                <a href="contact.html">联系我</a>
-            </div>
-            <button class="theme-toggle" id="themeToggle" aria-label="切换深浅色">🌙</button>
-        </div>
-    </nav>
+<div class="container">
+  <h2>作品展示</h2>
+  <div class="filter-group">
+    <button class="filter-btn active" data-filter="all">全部</button>
+    <button class="filter-btn" data-filter="ai">AI动画</button>
+    <button class="filter-btn" data-filter="cut">燃剪混剪</button>
+    <button class="filter-btn" data-filter="3d">3D建模</button>
+  </div>
+  <div class="grid">
+    <div class="card" data-cat="cut">
+      <h3>机甲燃剪</h3>
+      <span class="tag">燃剪混剪</span>
+      <p style="color:var(--muted);margin-top:0.5rem;font-size:0.9rem;">机甲短片卡点剪辑作品</p>
+      <video controls>
+        <source src="002.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="card" data-cat="ai">
+      <h3>AI短剧</h3>
+      <span class="tag">AI动画</span>
+      <p style="color:var(--muted);margin-top:0.5rem;font-size:0.9rem;">多题材AI短剧视觉短片</p>
+    </div>
+    <div class="card" data-cat="3d">
+      <h3>3D渲染</h3>
+      <span class="tag">3D建模</span>
+      <p style="color:var(--muted);margin-top:0.5rem;font-size:0.9rem;">三维模型、场景渲染作品</p>
+    </div>
+  </div>
+</div>
 
-    <main>
-        <div class="card" style="margin-bottom:24px;">
-            <h2>作品展示</h2>
-            <p class="sub">以下为部分代表性作品，后续可替换为你的动画短片、剪辑成片与建模作品。</p>
-        </div>
+<footer>© 2026 个人作品集 | All Rights Reserved</footer>
+<button id="backTop">↑</button>
 
-        <div class="filter-bar" id="filterBar">
-            <button class="filter-btn active" data-cat="all">全部</button>
-            <button class="filter-btn" data-cat="ai">AI 动画</button>
-            <button class="filter-btn" data-cat="edit">燃剪混剪</button>
-            <button class="filter-btn" data-cat="model">3D 建模</button>
-        </div>
-
-        <div class="works-grid">
-            <!-- 作品 1 -->
-            <div class="work-card" data-cat="ai">
-                <div class="cover c1">
-                    <div class="play"></div>
-                </div>
-                <div class="work-body">
-                    <h3>AI 动画短片 · 示例标题</h3>
-                    <p>一段由剧本分镜到成片的 AI 动画短片，含角色设定与场景氛围设计。</p>
-                    <div class="work-meta">
-                        <span class="mini-tag">AI 动画</span>
-                        <span class="mini-tag">分镜</span>
-                    </div>
-                    <video class="work-video" width="100%" controls>
-                        <source src="002.mp4" type="video/mp4">
-                        浏览器不支持视频播放
-                    </video>
-                    -->
-                </div>
-            </div>
-
-            <!-- 作品 2 -->
-            <div class="work-card" data-cat="edit">
-                <div class="cover c2">
-                    <div class="play"></div>
-                </div>
-                <div class="work-body">
-                    <h3>短剧混剪 · 示例标题</h3>
-                    <p>多题材短剧卡点混剪，按剧情节奏把控画面与音效，突出冲突感与爽点节奏。</p>
-                    <div class="work-meta">
-                        <span class="mini-tag">燃剪</span>
-                        <span class="mini-tag">短剧</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 作品 3 -->
-            <div class="work-card" data-cat="model">
-                <div class="cover c3">
-                    <div class="play"></div>
-                </div>
-                <div class="work-body">
-                    <h3>3D 建模 · 示例标题</h3>
-                    <p>角色 / 道具三维建模展示，注重结构细节、材质分层与使用痕迹表现。</p>
-                    <div class="work-meta">
-                        <span class="mini-tag">3Dmax</span>
-                        <span class="mini-tag">建模</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <footer>
-        <div class="footer-links">
-            <a href="index.html">首页</a>
-            <a href="about.html">关于我</a>
-            <a href="works.html">作品展示</a>
-            <a href="contact.html">联系我</a>
-        </div>
-        <div>© 2026 你的名字 · 个人作品集 版权所有</div>
-    </footer>
-
-    <button id="backTop" aria-label="回到顶部">↑</button>
-
-    <script>
-        // 深浅色主题
-        var themeBtn = document.getElementById('themeToggle');
-        function applyTheme(t) {
-            document.documentElement.dataset.theme = t;
-            themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
-        }
-        applyTheme(localStorage.getItem('theme') || 'light');
-        themeBtn.addEventListener('click', function () {
-            var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-            applyTheme(next);
-            localStorage.setItem('theme', next);
-        });
-
-        // 入场动画
-        var revealIO = new IntersectionObserver(function (entries) {
-            entries.forEach(function (en) {
-                if (en.isIntersecting) { en.target.classList.add('in'); revealIO.unobserve(en.target); }
-            });
-        }, { threshold: 0.12 });
-        document.querySelectorAll('.card, .work-card').forEach(function (el) { revealIO.observe(el); });
-
-        // 图片懒加载兜底
-        document.querySelectorAll('img').forEach(function (img) { img.loading = 'lazy'; img.decoding = 'async'; });
-
-        // 作品分类筛选
-        document.querySelectorAll('#filterBar .filter-btn').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                document.querySelectorAll('#filterBar .filter-btn').forEach(function (b) { b.classList.remove('active'); });
-                btn.classList.add('active');
-                var cat = btn.dataset.cat;
-                document.querySelectorAll('.work-card').forEach(function (card) {
-                    var match = (cat === 'all') || (card.dataset.cat === cat);
-                    card.classList.toggle('hide', !match);
-                });
-            });
-        });
-
-        // 回到顶部
-        var backTop = document.getElementById('backTop');
-        window.addEventListener('scroll', function () { backTop.classList.toggle('show', window.scrollY > 300); });
-        backTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    </script>
+<script>
+const themeBtn = document.getElementById('themeBtn');
+const saved = localStorage.getItem('theme');
+if(saved === 'light') document.body.classList.add('light');
+themeBtn.onclick = ()=>{
+  document.body.classList.toggle('light');
+  localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+}
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('show');
+  })
+},{threshold:0.1});
+document.querySelectorAll('.card').forEach(el=>observer.observe(el));
+const backTop = document.getElementById('backTop');
+window.onscroll = ()=> backTop.style.display = window.scrollY>200 ? 'block' : 'none';
+backTop.onclick = ()=> window.scrollTo({top:0,behavior:'smooth'});
+//筛选
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.card');
+filterBtns.forEach(btn=>{
+  btn.onclick = ()=>{
+    filterBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    cards.forEach(c=>{
+      if(f === 'all' || c.dataset.cat === f) c.style.display = 'block';
+      else c.style.display = 'none';
+    })
+  }
+})
+</script>
 </body>
 </html>
