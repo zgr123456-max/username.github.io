@@ -34,7 +34,15 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 5
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;opacity:0;transform:translateY(20px);transition:0.6s ease}
 .card.show{opacity:1;transform:translateY(0)}
 footer{text-align:center;padding:2rem;color:var(--muted);font-size:0.9rem}
-#backTop{position:fixed;bottom:20px;right:20px;width:44px;height:44px;border:none;background:var(--primary);color:white;border-radius:50%;cursor:pointer;display:none}
+#backTop{position:fixed;bottom:80px;right:20px;width:44px;height:44px;border:none;background:var(--primary);color:white;border-radius:50%;cursor:pointer;display:none;z-index:90}
+#aiBtn{position:fixed;bottom:20px;right:20px;width:52px;height:52px;border:none;background:#2563eb;color:#fff;border-radius:50%;cursor:pointer;font-size:22px;z-index:95}
+.ai-modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:100;display:none}
+.ai-box{background:var(--card);border:1px solid var(--border);border-radius:12px;width:90%;max-width:420px;padding:1.5rem}
+.ai-box h3{margin-bottom:0.8rem}
+.ai-box textarea{width:100%;padding:0.8rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);resize:vertical;min-height:100px;margin-bottom:0.8rem}
+.ai-btn-group{display:flex;gap:0.6rem;justify-content:flex-end}
+.ai-btn-group button{padding:0.5rem 1rem;border-radius:6px;border:none;cursor:pointer}
+.ai-send{background:var(--primary);color:white}
 @media(max-width:640px){
   .nav-left{flex-direction:column;gap:0.8rem;align-items:flex-start}
   .nav-links{gap:1rem}
@@ -70,6 +78,19 @@ footer{text-align:center;padding:2rem;color:var(--muted);font-size:0.9rem}
 <footer>© 2026 个人作品集 | All Rights Reserved</footer>
 <button id="backTop">↑</button>
 
+<button id="aiBtn">💬</button>
+<div class="ai-modal" id="aiModal">
+  <div class="ai-box">
+    <h3>咨询接单</h3>
+    <p style="color:var(--muted);margin-bottom:0.6rem;">写下你的需求，我会尽快回复</p>
+    <textarea id="aiMsg" placeholder="例如：短剧分镜报价、燃剪制作周期..."></textarea>
+    <div class="ai-btn-group">
+      <button id="aiClose">关闭</button>
+      <button class="ai-send" id="aiSend">提交咨询</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const themeBtn = document.getElementById('themeBtn');
 const saved = localStorage.getItem('theme');
@@ -87,6 +108,22 @@ document.querySelectorAll('.card').forEach(el=>observer.observe(el));
 const backTop = document.getElementById('backTop');
 window.onscroll = ()=> backTop.style.display = window.scrollY>200 ? 'block' : 'none';
 backTop.onclick = ()=> window.scrollTo({top:0,behavior:'smooth'});
+
+const aiBtn = document.getElementById('aiBtn');
+const aiModal = document.getElementById('aiModal');
+const aiClose = document.getElementById('aiClose');
+const aiSend = document.getElementById('aiSend');
+const aiMsg = document.getElementById('aiMsg');
+aiBtn.onclick = ()=> aiModal.style.display = "flex";
+aiClose.onclick = ()=> aiModal.style.display = "none";
+aiModal.onclick = e=>{if(e.target === aiModal) aiClose.click();}
+aiSend.onclick = ()=>{
+  const content = aiMsg.value.trim();
+  if(!content){alert("请输入你的需求！");return;}
+  alert("收到你的咨询！请前往联系我页面，微信发送这条消息：\n"+content);
+  aiModal.style.display = "none";
+  aiMsg.value = "";
+}
 </script>
 </body>
 </html>
