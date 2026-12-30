@@ -2,32 +2,51 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>首页</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人作品集</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:#f0f7ff;font-family:system-ui,sans-serif;color:#333;line-height:1.7;}
-nav{background:#223355;padding:16px 80px;}
-nav h2{color:#fff;display:inline-block;margin-right:24px;}
-nav a{color:#fff;text-decoration:none;margin:0 12px;}
-.container{max-width:1000px;margin:30px auto;padding:0 20px;}
-.card{background:#fff;padding:24px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 8px #00000015;}
-footer{text-align:center;padding:20px;color:#666;margin-top:30px;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{background:#0f172a;color:#e2e8f0;line-height:1.6}
+nav{background:#111827;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
+.logo{font-weight:bold;font-size:1.2rem;color:#38bdf8}
+nav a{color:#cbd5e1;text-decoration:none;margin:0 0.8rem}
+nav a:hover{color:#38bdf8}
+.container{max-width:1100px;margin:0 auto;padding:4rem 5%}
+.hero{text-align:center;padding:4rem 0;position:relative}
+.hero::before{content:"";position:absolute;width:300px;height:300px;background:#8b5cf622;border-radius:50%;top:-50px;left:10%;filter:blur(80px)}
+.hero::after{content:"";position:absolute;width:260px;height:260px;background:#0ea5e922;border-radius:50%;bottom:0;right:10%;filter:blur(80px)}
+.hero h1{font-size:2.5rem;margin-bottom:1rem}
+.hero p{color:#94a3b8;margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto}
+.btn{display:inline-block;padding:0.7rem 1.4rem;background:#0284c7;color:white;border-radius:8px;text-decoration:none;margin:0 0.4rem;transition:0.2s}
+.btn:hover{transform:translateY(-3px)}
+footer{text-align:center;padding:2rem;color:#64748b;font-size:0.9rem}
+#backTop{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border:none;border-radius:50%;background:#0284c7;color:white;cursor:pointer;display:none}
 </style>
 </head>
 <body>
 <nav>
-  <h2>我的网站</h2>
-  <a href="index.html">首页</a>
-  <a href="about.html">关于我们</a>
-  <a href="works.html">作品展示</a>
-  <a href="contact.html">联系我们</a>
-</nav>
-<div class="container">
-  <div class="card">
-    <h1>欢迎来到我的网站</h1>
-    <p>这里是网站首页介绍，你可以写自己的简介、工作室介绍。</p>
+  <div class="logo">MyPortfolio</div>
+  <div>
+    <a href="index.html">首页</a>
+    <a href="about.html">关于我</a>
+    <a href="works.html">作品展示</a>
+    <a href="contact.html">联系我</a>
   </div>
+</nav>
+
+<div class="container hero">
+  <h1>你好，我是【中国人】</h1>
+  <p>专注 AI 动画、视频剪辑、3D建模、短剧分镜设计，擅长短视频内容创作。</p>
+  <a href="works.html" class="btn">查看作品</a>
+  <a href="contact.html" class="btn">联系我</a>
 </div>
-<footer>© 2026 我的网站 版权所有</footer>
+
+<footer>© 2026 个人作品集 | All Rights Reserved</footer>
+<button id="backTop">↑</button>
+<script>
+const btn=document.getElementById('backTop');
+window.onscroll=()=>btn.style.display=window.scrollY>300?'block':'none';
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+</script>
 </body>
 </html>
