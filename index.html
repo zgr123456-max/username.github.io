@@ -1,52 +1,235 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>个人作品集</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
-body{background:#0f172a;color:#e2e8f0;line-height:1.6}
-nav{background:#111827;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
-.logo{font-weight:bold;font-size:1.2rem;color:#38bdf8}
-nav a{color:#cbd5e1;text-decoration:none;margin:0 0.8rem}
-nav a:hover{color:#38bdf8}
-.container{max-width:1100px;margin:0 auto;padding:4rem 5%}
-.hero{text-align:center;padding:4rem 0;position:relative}
-.hero::before{content:"";position:absolute;width:300px;height:300px;background:#8b5cf622;border-radius:50%;top:-50px;left:10%;filter:blur(80px)}
-.hero::after{content:"";position:absolute;width:260px;height:260px;background:#0ea5e922;border-radius:50%;bottom:0;right:10%;filter:blur(80px)}
-.hero h1{font-size:2.5rem;margin-bottom:1rem}
-.hero p{color:#94a3b8;margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto}
-.btn{display:inline-block;padding:0.7rem 1.4rem;background:#0284c7;color:white;border-radius:8px;text-decoration:none;margin:0 0.4rem;transition:0.2s}
-.btn:hover{transform:translateY(-3px)}
-footer{text-align:center;padding:2rem;color:#64748b;font-size:0.9rem}
-#backTop{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border:none;border-radius:50%;background:#0284c7;color:white;cursor:pointer;display:none}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI 短剧创作者个人作品集：动画短片、视频剪辑、3D 建模与分镜设计作品展示。">
+    <title>首页 · 个人作品集</title>
+    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --navy: #223355;
+            --primary: #4f46e5;
+            --bg: #f0f4ff;
+            --card: #ffffff;
+            --text: #1f2937;
+            --text-sub: #6b7280;
+            --line: #e5e7eb;
+            --soft: #f8faff;
+            --tag-bg: #eef2ff;
+            --tag-border: #e0e7ff;
+            --hero-bg: #ffffff;
+            --radius: 16px;
+            --shadow: 0 8px 24px rgba(34, 51, 85, 0.10);
+        }
+        [data-theme="dark"] {
+            --navy: #111827;
+            --primary: #818cf8;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #e2e8f0;
+            --text-sub: #94a3b8;
+            --line: #334155;
+            --soft: #16223a;
+            --tag-bg: #263449;
+            --tag-border: #334155;
+            --hero-bg: #1e293b;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+        body {
+            background: var(--bg);
+            font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+            color: var(--text);
+            line-height: 1.8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        a { color: inherit; text-decoration: none; }
+
+        /* 导航 */
+        nav { background: var(--navy); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+        .nav-inner { max-width: 1000px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: flex-start; gap: 16px; flex-wrap: wrap; }
+        .logo { color: #fff; font-weight: 700; font-size: 18px; padding: 16px 0; letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+        .nav-links a { color: rgba(255,255,255,0.85); padding: 16px 14px; font-size: 15px; transition: color .2s, background .2s; }
+        .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+        .nav-links a.active { color: #fff; border-bottom: 2px solid var(--primary); }
+        .theme-toggle { margin-left: auto; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 17px; display: flex; align-items: center; justify-content: center; transition: background .2s; }
+        .theme-toggle:hover { background: rgba(255,255,255,0.22); }
+
+        main { flex: 1; width: 100%; max-width: 1000px; margin: 0 auto; padding: 36px 24px; }
+
+        /* 入场动画 */
+        .card, .stat, .skill-item { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+        .card.in, .stat.in, .skill-item.in { opacity: 1; transform: translateY(0); }
+
+        .card { background: var(--card); border-radius: var(--radius); padding: 32px 28px; box-shadow: var(--shadow); margin-bottom: 24px; }
+        h1 { font-size: 32px; margin-bottom: 16px; }
+        h2 { font-size: 22px; margin-bottom: 14px; }
+        .sub { color: var(--text-sub); font-size: 16px; }
+
+        /* 首页 Hero */
+        .hero { text-align: center; padding: 60px 28px; position: relative; overflow: hidden;
+            background: radial-gradient(600px 300px at 15% 0%, rgba(99,102,241,0.12), transparent 60%),
+                        radial-gradient(600px 300px at 85% 100%, rgba(14,165,233,0.12), transparent 60%),
+                        var(--hero-bg); }
+        .hero h1 { font-size: 36px; line-height: 1.4; }
+        .hero .tagline { color: var(--primary); font-weight: 500; margin: 8px 0 18px; }
+        .hero p.sub { max-width: 560px; margin: 0 auto 28px; }
+        .tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 28px; }
+        .tag { background: var(--tag-bg); color: var(--primary); border: 1px solid var(--tag-border); padding: 6px 14px; border-radius: 999px; font-size: 14px; }
+        .btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .btn { display: inline-block; padding: 12px 28px; border-radius: 999px; font-size: 15px; font-weight: 500; border: none; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(79,70,229,0.35); }
+        .btn-ghost { background: var(--card); color: var(--primary); border: 1px solid var(--primary); }
+
+        .stats { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 36px; }
+        .stat { flex: 1; min-width: 140px; background: var(--card); border-radius: var(--radius); padding: 22px 16px; text-align: center; box-shadow: var(--shadow); }
+        .stat .num { font-size: 28px; font-weight: 700; color: var(--primary); }
+        .stat .label { color: var(--text-sub); font-size: 14px; }
+
+        /* 弹窗 */
+        .modal-mask { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 200; opacity: 0; pointer-events: none; transition: opacity .25s; }
+        .modal-mask.show { opacity: 1; pointer-events: auto; }
+        .modal-card { background: var(--card); border-radius: var(--radius); padding: 34px 28px; max-width: 400px; width: 100%; box-shadow: var(--shadow); position: relative; text-align: center; transform: translateY(12px); transition: transform .25s; }
+        .modal-mask.show .modal-card { transform: translateY(0); }
+        .modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; color: var(--text-sub); font-size: 18px; cursor: pointer; }
+        .modal-card h3 { font-size: 20px; margin-bottom: 12px; }
+        .modal-card p { color: var(--text-sub); font-size: 15px; }
+
+        /* 回到顶部 */
+        #backTop { position: fixed; right: 24px; bottom: 24px; width: 46px; height: 46px; border-radius: 50%; background: var(--navy); color: #fff; border: none; font-size: 18px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.25); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 99; }
+        #backTop.show { opacity: 1; pointer-events: auto; }
+        #backTop:hover { transform: translateY(-3px); }
+
+        footer { background: var(--navy); color: rgba(255,255,255,0.75); text-align: center; padding: 24px; font-size: 14px; }
+        footer .footer-links { display: flex; gap: 18px; justify-content: center; margin-bottom: 10px; }
+        footer .footer-links a:hover { color: #fff; }
+
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 26px; }
+            .nav-inner { justify-content: center; }
+            main { padding: 24px 16px; }
+            .card { padding: 24px 20px; }
+        }
+    </style>
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme') || 'light';
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
 </head>
 <body>
-<nav>
-  <div class="logo">MyPortfolio</div>
-  <div>
-    <a href="index.html">首页</a>
-    <a href="about.html">关于我</a>
-    <a href="works.html">作品展示</a>
-    <a href="contact.html">联系我</a>
-  </div>
-</nav>
 
-<div class="container hero">
-  <h1>你好，我是中国人</h1>
-  <p>专注多题材AI短剧、分镜设计、视频剪辑、3D建模创作，覆盖古风、玄幻、悬疑、机甲等各类故事视觉。</p>
-  <a href="works.html" class="btn">查看作品</a>
-  <a href="contact.html" class="btn">联系我</a>
-</div>
+    <nav>
+        <div class="nav-inner">
+            <div class="logo">MY PORTFOLIO</div>
+            <div class="nav-links">
+                <a href="index.html" class="active">首页</a>
+                <a href="about.html">关于我</a>
+                <a href="works.html">作品展示</a>
+                <a href="contact.html">联系我</a>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="切换深浅色">🌙</button>
+        </div>
+    </nav>
 
-<footer>© 2026 个人作品集 | All Rights Reserved</footer>
-<button id="backTop">↑</button>
-<script>
-const btn=document.getElementById('backTop');
-window.onscroll=()=>btn.style.display=window.scrollY>300?'block':'none';
-btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
-</script>
+    <main>
+        <div class="card hero">
+            <h1>你好，我是<span style="color:var(--primary)">中国人</span></h1>
+            <p class="tagline">AI 短剧创作者 · 分镜设计 · 视频剪辑 · 3D 建模</p>
+            <p class="sub">专注多题材 AI 短剧创作，覆盖都市、古风、玄幻、悬疑、机甲等方向，擅长分镜设计、动画成片、卡点剪辑与三维建模，持续产出有视觉冲击力的作品。</p>
+
+            <div class="tags">
+                <span class="tag">AI 短剧</span>
+                <span class="tag">分镜设计</span>
+                <span class="tag">视频剪辑</span>
+                <span class="tag">3Dmax 建模</span>
+                <span class="tag">燃剪混剪</span>
+            </div>
+
+            <div class="btn-row">
+                <a href="works.html" class="btn btn-primary">查看作品</a>
+                <a href="contact.html" class="btn btn-ghost">联系我</a>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat"><div class="num">30+</div><div class="label">完成作品</div></div>
+            <div class="stat"><div class="num">4+</div><div class="label">创作方向</div></div>
+            <div class="stat"><div class="num">5+</div><div class="label">年美术与制作经验</div></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="index.html">首页</a>
+            <a href="about.html">关于我</a>
+            <a href="works.html">作品展示</a>
+            <a href="contact.html">联系我</a>
+        </div>
+        <div>© 2026 你的名字 · 个人作品集 版权所有</div>
+    </footer>
+
+    <button id="backTop" aria-label="回到顶部">↑</button>
+
+    <!-- 站内向导弹窗 -->
+    <div class="modal-mask" id="noticeModal">
+        <div class="modal-card">
+            <button class="modal-close" id="modalClose" aria-label="关闭">✕</button>
+            <h3>新作提醒 🎬</h3>
+            <p>近期更新了 AI 短剧、分镜与剪辑作品，欢迎前往作品展示查看。</p>
+            <div class="btn-row" style="margin-top:22px;">
+                <a href="works.html" class="btn btn-primary" id="modalGo">去看看</a>
+                <button class="btn btn-ghost" id="modalOk">知道了</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 深浅色主题
+        var themeBtn = document.getElementById('themeToggle');
+        function applyTheme(t) {
+            document.documentElement.dataset.theme = t;
+            themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+        }
+        applyTheme(localStorage.getItem('theme') || 'light');
+        themeBtn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            localStorage.setItem('theme', next);
+        });
+
+        // 入场动画
+        var revealIO = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                if (en.isIntersecting) { en.target.classList.add('in'); revealIO.unobserve(en.target); }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.card, .stat, .skill-item').forEach(function (el) { revealIO.observe(el); });
+
+        // 图片懒加载兜底
+        document.querySelectorAll('img').forEach(function (img) { img.loading = 'lazy'; img.decoding = 'async'; });
+
+        // 回到顶部
+        var backTop = document.getElementById('backTop');
+        window.addEventListener('scroll', function () { backTop.classList.toggle('show', window.scrollY > 300); });
+        backTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+        // 弹窗
+        var noticeModal = document.getElementById('noticeModal');
+        function closeNotice() { noticeModal.classList.remove('show'); sessionStorage.setItem('noticeClosed', '1'); }
+        if (!sessionStorage.getItem('noticeClosed')) {
+            setTimeout(function () { noticeModal.classList.add('show'); }, 500);
+        }
+        document.getElementById('modalClose').addEventListener('click', closeNotice);
+        document.getElementById('modalOk').addEventListener('click', closeNotice);
+        document.getElementById('modalGo').addEventListener('click', closeNotice);
+        noticeModal.addEventListener('click', function (e) { if (e.target === noticeModal) closeNotice(); });
+    </script>
 </body>
 </html>
