@@ -22,6 +22,7 @@ h2{font-size:2rem;margin-bottom:1.5rem}
 .card h3{margin-bottom:0.5rem}
 .card p{color:#94a3b8;font-size:0.9rem}
 .tag{display:inline-block;padding:0.2rem 0.5rem;background:#1e293b;border-radius:99px;font-size:0.75rem;margin:0.2rem 0}
+video{margin-top:0.8rem;border-radius:8px}
 footer{text-align:center;padding:2rem;color:#64748b;font-size:0.9rem}
 #backTop{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border:none;border-radius:50%;background:#0284c7;color:white;cursor:pointer;display:none}
 </style>
@@ -46,23 +47,23 @@ footer{text-align:center;padding:2rem;color:#64748b;font-size:0.9rem}
     <button data-cat="3d">3D建模</button>
   </div>
   <div class="grid">
+    <!-- 机甲燃剪视频卡片 -->
+    <div class="card" data-cat="cut">
+      <div class="card-body">
+        <h3>机甲燃剪</h3>
+        <span class="tag">燃剪混剪</span>
+        <p>机甲短片卡点剪辑作品</p>
+        <video width="100%" controls>
+          <source src="002.mp4" type="video/mp4">
+          浏览器不支持视频播放
+        </video>
+      </div>
+    </div>
     <div class="card" data-cat="ai">
       <div class="card-body">
         <h3>作品1</h3>
         <span class="tag">AI动画</span>
-        <p>这里写作品简介。放视频就加 video 标签在这里。</p>
-        <!--
-        <video width="100%" controls>
-          <source src="video1.mp4" type="video/mp4">
-        </video>
-        -->
-      </div>
-    </div>
-    <div class="card" data-cat="cut">
-      <div class="card-body">
-        <h3>作品2</h3>
-        <span class="tag">燃剪混剪</span>
-        <p>剪辑短片作品介绍。</p>
+        <p>这里写作品简介。</p>
       </div>
     </div>
     <div class="card" data-cat="3d">
