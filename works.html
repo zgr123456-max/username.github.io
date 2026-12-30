@@ -2,32 +2,96 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>作品展示</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:#f0f7ff;font-family:system-ui,sans-serif;color:#333;line-height:1.7;}
-nav{background:#223355;padding:16px 80px;}
-nav h2{color:#fff;display:inline-block;margin-right:24px;}
-nav a{color:#fff;text-decoration:none;margin:0 12px;}
-.container{max-width:1000px;margin:30px auto;padding:0 20px;}
-.card{background:#fff;padding:24px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 8px #00000015;}
-footer{text-align:center;padding:20px;color:#666;margin-top:30px;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{background:#0f172a;color:#e2e8f0;line-height:1.6}
+nav{background:#111827;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
+.logo{font-weight:bold;font-size:1.2rem;color:#38bdf8}
+nav a{color:#cbd5e1;text-decoration:none;margin:0 0.8rem}
+nav a:hover{color:#38bdf8}
+.container{max-width:1100px;margin:0 auto;padding:4rem 5%}
+h2{font-size:2rem;margin-bottom:1.5rem}
+.filter{margin-bottom:2rem}
+.filter button{padding:0.5rem 1rem;margin:0 0.3rem;border:none;border-radius:6px;background:#1e293b;color:#e2e8f0;cursor:pointer}
+.filter button.active{background:#0284c7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.card{background:#111827;border-radius:12px;overflow:hidden}
+.card-body{padding:1rem}
+.card h3{margin-bottom:0.5rem}
+.card p{color:#94a3b8;font-size:0.9rem}
+.tag{display:inline-block;padding:0.2rem 0.5rem;background:#1e293b;border-radius:99px;font-size:0.75rem;margin:0.2rem 0}
+footer{text-align:center;padding:2rem;color:#64748b;font-size:0.9rem}
+#backTop{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border:none;border-radius:50%;background:#0284c7;color:white;cursor:pointer;display:none}
 </style>
 </head>
 <body>
 <nav>
-  <h2>我的网站</h2>
-  <a href="index.html">首页</a>
-  <a href="about.html">关于我们</a>
-  <a href="works.html">作品展示</a>
-  <a href="contact.html">联系我们</a>
+  <div class="logo">MyPortfolio</div>
+  <div>
+    <a href="index.html">首页</a>
+    <a href="about.html">关于我</a>
+    <a href="works.html">作品展示</a>
+    <a href="contact.html">联系我</a>
+  </div>
 </nav>
+
 <div class="container">
-  <div class="card">
-    <h1>作品展示</h1>
-    <p>这里放你的项目、动画、剪辑作品，后面可以再加图片。</p>
+  <h2>作品展示</h2>
+  <div class="filter">
+    <button class="active" data-cat="all">全部</button>
+    <button data-cat="ai">AI动画</button>
+    <button data-cat="cut">燃剪混剪</button>
+    <button data-cat="3d">3D建模</button>
+  </div>
+  <div class="grid">
+    <div class="card" data-cat="ai">
+      <div class="card-body">
+        <h3>作品1</h3>
+        <span class="tag">AI动画</span>
+        <p>这里写作品简介。放视频就加 video 标签在这里。</p>
+        <!--
+        <video width="100%" controls>
+          <source src="video1.mp4" type="video/mp4">
+        </video>
+        -->
+      </div>
+    </div>
+    <div class="card" data-cat="cut">
+      <div class="card-body">
+        <h3>作品2</h3>
+        <span class="tag">燃剪混剪</span>
+        <p>剪辑短片作品介绍。</p>
+      </div>
+    </div>
+    <div class="card" data-cat="3d">
+      <div class="card-body">
+        <h3>作品3</h3>
+        <span class="tag">3D建模</span>
+        <p>三维模型、渲染作品介绍。</p>
+      </div>
+    </div>
   </div>
 </div>
-<footer>© 2026 我的网站 版权所有</footer>
+
+<footer>© 2026 个人作品集 | All Rights Reserved</footer>
+<button id="backTop">↑</button>
+<script>
+const btn=document.getElementById('backTop');
+window.onscroll=()=>btn.style.display=window.scrollY>300?'block':'none';
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+const btns=document.querySelectorAll('.filter button');
+const cards=document.querySelectorAll('.card');
+btns.forEach(b=>{
+  b.onclick=()=>{
+    btns.forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const c=b.dataset.cat;
+    cards.forEach(card=>card.style.display=c==='all'?'block':card.dataset.cat===c?'block':'none')
+  }
+})
+</script>
 </body>
 </html>
